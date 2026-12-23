@@ -14,7 +14,7 @@ RUN apk add --no-cache \
 WORKDIR /app
 
 # Build Swiss Ephemeris from source and copy data files
-RUN git clone https://github.com/aloistr/swisseph.git /tmp/swisseph && \
+RUN git clone https://github.com/astrotarot-ca/swisseph.git /tmp/swisseph && \
     cd /tmp/swisseph && \
     make && \
     cp swetest /usr/local/bin/ && \
@@ -53,4 +53,4 @@ ENV NODE_ENV=production
 ENV SE_EPHE_PATH=/app/vendor/swisseph
 
 # Start the MCP server
-CMD ["node", "index.js"] 
+CMD ["node", "index.js"]
